@@ -4,16 +4,15 @@
   flex-direction: column;
 }
 
-/* Header */
+/* ── Header ── */
 .header {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-card);
+  background: var(--ink);
   padding: 0 1.5rem;
 }
 .headerInner {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 1.25rem 0;
+  padding: 1rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,86 +23,94 @@
   align-items: center;
   gap: 0.5rem;
 }
-.logoLeaf { font-size: 1.4rem; }
-.logoText {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+.logoFlag {
+  font-size: 1.3rem;
   color: var(--green);
-  letter-spacing: -0.02em;
+  line-height: 1;
 }
-.tagline {
-  font-size: 0.8rem;
-  color: var(--ink-3);
+.logoText {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.headerBadge {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
 }
 
-/* Main */
+/* ── Main ── */
 .main {
   flex: 1;
-  max-width: 720px;
+  max-width: 760px;
   width: 100%;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 3rem 1.5rem 2.5rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-/* Hero */
-.hero { text-align: center; }
-.heroTitle {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
+/* ── Hero ── */
+.hero { margin-bottom: 0.5rem; }
+.heroEyebrow {
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.03em;
-  margin-bottom: 0.6rem;
-  line-height: 1.15;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.75rem;
 }
-.heroSub {
-  color: var(--ink-2);
-  font-size: 1rem;
-  margin-bottom: 1.75rem;
-  line-height: 1.6;
+.heroTitle {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 2rem;
 }
 
-/* Error */
+/* ── Error ── */
 .errorBox {
   background: var(--red-light);
-  border: 1px solid var(--red-border);
-  color: var(--red);
+  border: 1.5px solid var(--red-border);
+  color: var(--red-dark);
   border-radius: var(--radius);
   padding: 0.875rem 1.125rem;
   font-size: 0.9rem;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  font-weight: 500;
 }
 
-/* Footer */
+/* ── Footer ── */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 1.25rem 1.5rem;
+  padding: 1.125rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  background: var(--surface-card);
 }
 .footer p {
   font-size: 0.78rem;
   color: var(--ink-3);
 }
 .feedbackLink {
-  font-size: 0.8rem;
-  color: var(--green);
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-dark);
   text-decoration: none;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 .feedbackLink:hover { text-decoration: underline; }
 
 @media (max-width: 520px) {
-  .heroTitle { font-size: 1.8rem; }
-  .headerInner { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-  .tagline { display: none; }
+  .headerBadge { display: none; }
+  .heroTitle { font-size: 2.4rem; }
 }

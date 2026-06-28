@@ -1,25 +1,27 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --green: #2d6a4f;
-  --green-light: #d8f3dc;
-  --green-border: #95d5b2;
-  --red: #9b2335;
-  --red-light: #fde8eb;
-  --red-border: #f4a0ac;
-  --amber: #92400e;
+  --green: #00a550;
+  --green-dark: #007a3a;
+  --green-light: #e6f7ee;
+  --green-border: #7dd4a8;
+  --red: #e8001d;
+  --red-dark: #b50016;
+  --red-light: #ffeaed;
+  --red-border: #f9a0ac;
+  --amber: #b45309;
   --amber-light: #fef3c7;
-  --amber-border: #fcd34d;
-  --ink: #1a1a1a;
-  --ink-2: #4a4a4a;
+  --amber-border: #fbbf24;
+  --ink: #0a0a0a;
+  --ink-2: #3a3a3a;
   --ink-3: #888;
-  --surface: #fafaf8;
+  --surface: #f7f7f5;
   --surface-card: #ffffff;
-  --border: #e5e5e0;
-  --radius: 10px;
+  --border: #e0e0da;
+  --radius: 8px;
   --radius-pill: 999px;
-  --font-body: 'Inter', sans-serif;
-  --font-display: 'Fraunces', serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 body {
@@ -31,5 +33,4 @@ body {
 }
 
 input, button, textarea { font-family: inherit; }
-
 a { color: inherit; }

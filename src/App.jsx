@@ -22,10 +22,8 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product: query }),
       })
-
       if (!res.ok) throw new Error(`Server error: ${res.status}`)
       const data = await res.json()
-
       setResult(data)
       if (data.found) {
         setHistory(h => [{ query, ...data, id: Date.now() }, ...h].slice(0, 10))
@@ -42,31 +40,27 @@ export default function App() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.logo}>
-            <span className={styles.logoLeaf}>🌿</span>
-            <span className={styles.logoText}>JainCheck</span>
+            <span className={styles.logoFlag}>⚑</span>
+            <span className={styles.logoText}>Green Flag</span>
           </div>
-          <p className={styles.tagline}>Is it Jain? Find out instantly.</p>
+          <span className={styles.headerBadge}>Jain Ingredient Checker</span>
         </div>
       </header>
 
       <main className={styles.main}>
         <section className={styles.hero}>
-          <h1 className={styles.heroTitle}>Check any food product</h1>
-          <p className={styles.heroSub}>
-            Search by product name — we look up the ingredient list and flag anything non-Jain.
-          </p>
+          <div className={styles.heroEyebrow}>Jain food checker</div>
+          <h1 className={styles.heroTitle}>
+            Green flag<br />or red flag?
+          </h1>
           <SearchBar onSearch={handleSearch} loading={loading} />
         </section>
 
         {error && (
-          <div className={styles.errorBox}>
-            <span>⚠️</span> {error}
-          </div>
+          <div className={styles.errorBox}>⚠ {error}</div>
         )}
 
-        {result && (
-          <ResultCard result={result} />
-        )}
+        {result && <ResultCard result={result} />}
 
         {history.length > 1 && (
           <History items={history.slice(1)} onRecheck={handleSearch} />
@@ -74,14 +68,14 @@ export default function App() {
       </main>
 
       <footer className={styles.footer}>
-        <p>Always verify with the actual product label — formulations vary by region.</p>
+        <p>Always verify with the product label — formulations vary by region.</p>
         <a
           href="https://forms.google.com"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.feedbackLink}
         >
-          Share feedback ↗
+          Was this accurate? Tell us ↗
         </a>
       </footer>
     </div>

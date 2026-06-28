@@ -12,17 +12,16 @@ export default function SearchBar({ onSearch, loading }) {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.inputWrap}>
-        <span className={styles.icon}>🔍</span>
         <input
           className={styles.input}
           type="text"
           value={value}
           onChange={e => setValue(e.target.value)}
-          placeholder="e.g. Oreo Original, Maggi Mee Goreng, Kit Kat..."
+          placeholder="Type a product name..."
           disabled={loading}
           autoFocus
         />
-        {value && (
+        {value && !loading && (
           <button
             type="button"
             className={styles.clear}
@@ -36,7 +35,10 @@ export default function SearchBar({ onSearch, loading }) {
         className={styles.btn}
         disabled={loading || !value.trim()}
       >
-        {loading ? <span className={styles.spinner} /> : 'Check'}
+        {loading
+          ? <><span className={styles.spinner} /> Checking...</>
+          : 'Check →'
+        }
       </button>
     </form>
   )
